@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // The dev overlay button sits on top of the page emblem (bottom left) in screenshots.
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {

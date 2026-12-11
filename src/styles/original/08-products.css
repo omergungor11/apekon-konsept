@@ -1,0 +1,357 @@
+/* Original stylesheet (prettified), lines 3188–3543. Verbatim: do not edit; put overrides in src/styles/units/<unit>.css. */
+.home-products,
+[data-rhythm] .home-products {
+  padding: 0;
+  background: transparent;
+}
+.products__intro {
+  padding: var(--section-pad, clamp(6rem, 16vh, 11rem)) var(--frame-inset-end)
+    clamp(1rem, 3vh, 2rem);
+  padding-right: max(0px, calc(var(--frame-inset-end) - (100vw - 100%)));
+}
+.product-stack {
+  --card-top: calc(var(--frame-inset-end) + 4.5rem);
+  --card-tab: clamp(0.75rem, 1.6vh, 1.25rem);
+  --card-bottom: calc(var(--frame-inset-end) + 3rem);
+  --card-hold: 35vh;
+  --card-hold: 35svh;
+  position: relative;
+  padding: 0 var(--frame-inset-end) var(--section-pad, clamp(6rem, 16vh, 11rem));
+  padding-right: max(0px, calc(var(--frame-inset-end) - (100vw - 100%)));
+}
+.product-stage:after {
+  content: "";
+  display: block;
+  height: var(--card-hold);
+}
+@property --bent {
+  syntax: "*";
+  inherits: false;
+}
+.product-panel {
+  --depth: 0;
+  position: sticky;
+  top: var(--card-at, calc(var(--card-top) + var(--i, 0) * var(--card-tab)));
+  display: flex;
+  flex-direction: column;
+  height: calc(
+    100vh - var(--card-top) - var(--card-bottom) - (var(--cards, 3) - 1) *
+      var(--card-tab)
+  );
+  height: calc(
+    100svh - var(--card-top) - var(--card-bottom) - (var(--cards, 3) - 1) *
+      var(--card-tab)
+  );
+  padding: clamp(1.5rem, 3vw, 3rem);
+  border-radius: clamp(1rem, 1.8vw, 1.75rem);
+  background: #fafafa;
+  color: #121212;
+  text-decoration: none;
+  --rest: calc((1 - var(--arrive, 1)) * (1 - var(--arrive, 1)));
+  box-shadow:
+    0 0 0 var(--line) rgba(18, 18, 18, calc(0.08 * (1 - var(--bent, 0)))),
+    0 calc(-0.75rem - var(--rest) * 1rem)
+      calc(2.5rem + var(--rest) * 2.5rem) -1.25rem
+      rgba(18, 18, 18, calc((0.22 - var(--rest) * 0.12) * (1 - var(--bent, 0))));
+  transform: scale(calc((1 - var(--depth) * 0.04) * (1 - var(--rest) * 0.06)));
+  transform-origin: 50% 0;
+  isolation: isolate;
+}
+.product-panel > .surface-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.product-panel + .product-panel {
+  margin-top: var(--card-hold);
+}
+.product-panel {
+  margin-bottom: calc((var(--cards, 3) - 1 - var(--i, 0)) * var(--card-tab));
+}
+.product-panel {
+  --surface-dim: calc(var(--depth) * 0.06);
+}
+.product-panel.has-page-surface,
+[data-surface-layer].has-page-surface {
+  background: transparent;
+}
+[data-surface-layer]:not(.product-panel) {
+  isolation: isolate;
+}
+[data-surface-layer]:not(.product-panel) > .surface-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.product-panel.has-page-surface:after {
+  display: none;
+}
+.product-panel:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  background: #121212;
+  opacity: calc(var(--depth) * 0.06);
+  pointer-events: none;
+}
+[data-bend].is-bent [data-bend-copy] > *:not([data-triangle-hidden]) {
+  filter: opacity(0);
+}
+[data-follows-link] {
+  cursor: pointer;
+}
+.product-stage.is-ready .product-panel:not(.is-screen) .product-panel__media {
+  opacity: 0;
+  pointer-events: none;
+}
+.product-panel__head {
+  overflow: clip;
+  padding-bottom: 0.12em;
+}
+.product-panel {
+  --arrive: 1;
+}
+.product-panel__name-line {
+  --in: clamp(0, (var(--arrive) - 0.04) / 0.4, 1);
+  translate: 0 calc((1 - var(--in)) * (1 - var(--in)) * 115%);
+}
+.product-panel__status {
+  overflow: clip;
+  padding-bottom: 0.12em;
+}
+.product-panel__status-line {
+  --in: clamp(0, (var(--arrive) - 0.24) / 0.36, 1);
+  display: block;
+  translate: 0 calc((1 - var(--in)) * (1 - var(--in)) * 120%);
+}
+.product-panel__text .mask-word__inner {
+  --in: clamp(0, (var(--arrive) - 0.26 - var(--row, 0) * 0.08) / 0.4, 1);
+  translate: 0 calc((1 - var(--in)) * (1 - var(--in)) * 115%);
+}
+.product-panel .text-link {
+  --in: clamp(0, (var(--arrive) - 0.5) / 0.4, 1);
+  translate: 0 calc((1 - var(--in)) * (1 - var(--in)) * 1.25rem);
+  color: rgb(18 18 18 / calc(1 - (1 - var(--in)) * (1 - var(--in))));
+}
+.product-panel__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2rem;
+  align-items: baseline;
+  margin-bottom: clamp(1rem, 2.5vh, 1.75rem);
+}
+.product-panel__rule {
+  display: none;
+}
+.product-panel__status {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media screen and (min-width: 900px) and (min-aspect-ratio: 501/400) {
+  .product-stage .product-panel__head {
+    position: relative;
+    padding-bottom: calc(clamp(0.75rem, 1.6vh, 1.25rem) + var(--line));
+  }
+  .product-stage .product-panel__rule {
+    --in: clamp(0, (var(--arrive) - 0.12) / 0.5, 1);
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--line);
+    background: var(--rule);
+    transform-origin: 0 50%;
+    transform: scaleX(calc(1 - (1 - var(--in)) * (1 - var(--in))));
+  }
+  .product-stage .product-panel__status {
+    position: relative;
+    top: 0.5rem;
+  }
+}
+.product-panel__name {
+  overflow: clip;
+  padding-bottom: 0.12em;
+  margin: 0;
+  font-size: clamp(2rem, 3.4vw, 4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.product-panel__name-line {
+  display: block;
+}
+.product-panel__body {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  gap: 3rem;
+}
+.product-panel__media {
+  display: block;
+  border-radius: var(--media-radius);
+  flex: none;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  max-width: calc(100% - 27rem);
+  min-height: 0;
+}
+.product-panel__info {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+@media screen and (min-aspect-ratio: 2/1) and (min-width: 1800px) {
+  .product-stage .product-panel__media {
+    aspect-ratio: 16 / 9;
+    max-width: none;
+  }
+  .product-stage .product-panel__info {
+    flex: 0 0 30rem;
+  }
+  .product-stage .product-panel__media {
+    margin-left: auto;
+  }
+}
+.product-panel__text {
+  max-width: 34rem;
+  margin: 0;
+  font-size: var(--type-lead);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: #121212;
+}
+.product-panel .text-link {
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .product-panel .text-link:hover .text-link__arrow {
+    transform: translate(4px);
+  }
+}
+@media screen and (max-width: 899px), screen and (max-aspect-ratio: 5/4) {
+  .product-panel__head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.75rem;
+  }
+  .product-panel__status {
+    grid-row: 1;
+  }
+  .product-panel__body {
+    flex-direction: column;
+    gap: 0;
+    padding-left: 0;
+  }
+  .product-panel__info {
+    flex: none;
+    display: block;
+    margin-bottom: clamp(1.5rem, 4vh, 3rem);
+  }
+  .product-panel__media {
+    order: 0;
+    flex: 1 1 0;
+    height: auto;
+    aspect-ratio: auto;
+    width: 100%;
+    max-width: none;
+  }
+  .product-panel__text {
+    margin-bottom: 1rem;
+  }
+}
+@media screen and (max-height: 560px), screen and (max-width: 767px) {
+  .product-panel {
+    height: auto;
+  }
+  .product-panel__body {
+    flex: none;
+  }
+  .product-panel__media {
+    flex: none;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+@media screen and (max-width: 767px) {
+  .product-stack {
+    --card-top: calc(var(--frame-inset-end) + 4rem);
+    --card-tab: 0.75rem;
+  }
+  .product-panel {
+    padding: 1rem 1rem 1.5rem;
+  }
+  .product-panel__head,
+  .product-panel__body {
+    display: contents;
+  }
+  .product-panel__media {
+    order: 1;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    max-width: none;
+    margin-bottom: 1.5rem;
+  }
+  .product-panel__name {
+    order: 2;
+    margin-bottom: 0.4rem;
+  }
+  .product-panel__status {
+    display: none;
+  }
+  .product-panel__info .text-link:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .product-panel__info {
+    order: 4;
+    flex: none;
+    display: block;
+    margin-bottom: 0;
+  }
+}
+.tamplo-product__intro {
+  margin-top: 2rem;
+}
+.tamplo-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: clamp(3rem, 8vh, 5rem) 0 0;
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+.tamplo-stack span {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+}

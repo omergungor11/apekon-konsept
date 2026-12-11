@@ -1,0 +1,197 @@
+/* Original stylesheet (prettified), lines 4457–4653. Verbatim: do not edit; put overrides in src/styles/units/<unit>.css. */
+.home-section__heading:not(.about__heading, .founder__name) {
+  margin-left: -0.06em;
+}
+:where(html.menu-mode) .header__nav {
+  justify-content: flex-start;
+  padding: 5.5rem 1.25rem 9.5rem;
+}
+:where(html.menu-mode) .header__nav-list {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  margin-block: auto;
+  height: auto;
+  min-height: 0;
+  position: relative;
+  top: 2rem;
+}
+:where(html.menu-mode) .header__nav-item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  min-height: 0;
+  padding: 1rem 0 0.4rem;
+}
+:where(html.menu-mode) .header__nav-link {
+  font-size: clamp(2.75rem, 12.5vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+:where(html.menu-mode) .header__nav-link:before {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+}
+:where(html.menu-mode) .header__nav-email.btn-white:before,
+:where(html.menu-mode) .header__nav-social:before {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+:where(html.menu-mode) .header__nav-email.btn-white {
+  left: 1.25rem;
+  bottom: 2rem;
+  text-align: left;
+}
+:where(html.menu-mode) .header__nav-email.btn-white:before {
+  content: "Say hi";
+}
+:where(html.menu-mode) .header__nav-social {
+  left: auto;
+  right: 1.25rem;
+  bottom: 2rem;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+  overflow: visible;
+  text-align: right;
+}
+:where(html.menu-mode) .header__nav-social:before {
+  content: "Follow";
+  transform: translateY(110%);
+  opacity: 0;
+  transition:
+    transform 0.3s var(--ease-in-out),
+    opacity 0.3s var(--ease-out);
+}
+:where(html.menu-mode) .header__nav--active .header__nav-social:before {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 0.9s var(--ease-out) 0.95s,
+    opacity 0.9s var(--ease-out) 0.95s;
+}
+:where(html.menu-mode) .header__nav-social li {
+  overflow: hidden;
+}
+@media screen and (min-width: 1024px) {
+  :root {
+    --nav-clear: 8rem;
+  }
+  :where(html:not(.menu-mode)) .header__nav-list {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.875rem;
+  }
+  :where(html:not(.menu-mode)) .header__nav-list .header__nav-item {
+    margin: 0;
+  }
+  :where(html:not(.menu-mode)) .header__nav-link {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    height: 1.5rem;
+    padding-block: 0.125rem;
+    margin-block: -0.125rem;
+  }
+  :where(html:not(.menu-mode)) .header__container .header__actions {
+    position: absolute;
+    top: var(--frame-inset);
+    right: var(--frame-inset);
+    margin: 0;
+    pointer-events: none;
+  }
+  :where(html.nav-collapsed:not(.menu-mode))
+    .header__actions
+    .header__menu-toggle {
+    pointer-events: auto;
+  }
+  :where(html:not(.menu-mode)) .header__actions .header__email {
+    display: none;
+  }
+  :where(html:not(.menu-mode)) .header__actions .header__menu-toggle {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  :where(html:not(.menu-mode)) .header__menu-text {
+    text-transform: uppercase;
+  }
+  :where(html:not(.menu-mode)) .header__nav-link .letter-roll__track,
+  :where(html:not(.menu-mode)) .header__menu-text .letter-roll__track {
+    transition: transform var(--letter-dur) var(--ease-out);
+    transition-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--letter-step));
+  }
+  :where(html.nav-collapsed:not(.menu-mode))
+    .header__nav-link
+    .letter-roll__track {
+    transform: translateY(-100%);
+  }
+  :where(html.nav-collapsed:not(.menu-mode)) .header__nav-list {
+    pointer-events: none;
+  }
+  :where(html:not(.nav-collapsed, .menu-mode))
+    .header__menu-text
+    .letter-roll__track {
+    transform: translateY(-100%);
+  }
+  :where(html:not(.nav-collapsed, .menu-mode)) .header__menu-toggle {
+    pointer-events: none;
+  }
+}
+.header.is-folding .header__nav-link.is-rolling .letter-roll__track {
+  animation: none;
+}
+html.nav-collapsed .header__nav-link .letter-roll__line:after,
+.header.is-folding .header__nav-link .letter-roll__line:after,
+.header__menu-text .letter-roll__line:after {
+  visibility: hidden;
+}
+@media screen and (min-width: 1024px) {
+  :where(html:not(.menu-mode)) .header__nav-item[data-surface="light"] {
+    --white: #121212;
+  }
+  :where(html:not(.menu-mode)) .header__nav-item[data-surface="dark"] {
+    --white: #fafafa;
+  }
+}
+@media (max-width: 899px) {
+  @supports (animation-timeline: view()) {
+    html:not(.reduce-motion) [data-scroll-buffered] {
+      animation: scroll-buffer linear both;
+      animation-timeline: view();
+      animation-range: entry -100svh entry 100svh;
+    }
+  }
+}
+@media (max-width: 899px) {
+  @supports (animation-timeline: view()) {
+    html:not(.reduce-motion) [data-scroll-tail] {
+      animation: scroll-tail linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 60svh;
+    }
+  }
+}
+@keyframes scroll-tail {
+  0% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  to {
+    translate: 0 var(--scroll-tail, 0px);
+  }
+}
+@keyframes scroll-buffer {
+  0% {
+    translate: 0 calc(var(--scroll-buffer, 0) * 0.7 * 100svh);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  to {
+    translate: 0 0;
+  }
+}

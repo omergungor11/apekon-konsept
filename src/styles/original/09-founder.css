@@ -1,0 +1,384 @@
+/* Original stylesheet (prettified), lines 3544–3926. Verbatim: do not edit; put overrides in src/styles/units/<unit>.css. */
+.cursor__ball--big path,
+.cursor__ball--small polygon,
+.cursor__ball--small rect,
+.cursor__ball--small path {
+  transition:
+    stroke var(--dur-fast) var(--ease-out),
+    fill var(--dur-fast) var(--ease-out);
+}
+html.surface-cursor-light .cursor__ball--big path,
+html.surface-cursor-light .cursor__ball--small path {
+  stroke: #121212;
+}
+html.surface-cursor-light .cursor__ball--small polygon,
+html.surface-cursor-light .cursor__ball--small rect {
+  fill: #121212;
+}
+@media screen and (max-width: 767px) and (max-height: 700px) {
+  .footer__content {
+    padding-top: 4.5rem;
+  }
+  .footer__row {
+    min-height: 160px;
+    padding-bottom: 0.75rem;
+  }
+  .footer__meta {
+    margin: 1.5rem 0 clamp(6.5rem, 22vh, 9rem);
+  }
+}
+@media screen and (max-width: 767px) {
+  .footer__content {
+    --footer-emblem: min(190px, 24vh);
+    --footer-gap-below: 1.75rem;
+    --footer-tap: 44px;
+    --footer-text: 15px;
+    --footer-links: calc(
+      var(--footer-gap-below) + var(--footer-tap) -
+        (var(--footer-tap) - var(--footer-text)) / 2
+    );
+    grid-template-rows: 1fr var(--footer-links) auto var(--footer-links) 1fr;
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+  .footer__row {
+    grid-row: 1;
+    align-self: end;
+    min-height: 0;
+    padding-bottom: calc(var(--footer-gap-below) - 17px);
+    margin-bottom: calc(-1 * var(--footer-links));
+  }
+  .footer__contact,
+  .footer__meta {
+    display: contents;
+  }
+  .footer__email {
+    grid-row: 3;
+    justify-self: center;
+  }
+  .footer__social-links {
+    grid-row: 4;
+    align-self: start;
+    justify-content: center;
+    gap: 0;
+    margin-top: calc(
+      var(--footer-gap-below) - (var(--footer-tap) - var(--footer-text)) / 2
+    );
+  }
+  .footer__contact-status {
+    grid-row: 5;
+    align-self: start;
+    min-height: 0;
+    margin: 0.25rem 0 0;
+  }
+  .footer__quick-links {
+    position: absolute;
+    z-index: 1;
+    left: var(--frame-inset-end);
+    right: var(--frame-inset-end);
+    bottom: calc(var(--frame-inset-end) + 30px + 0.75rem);
+    justify-content: center;
+    gap: 0;
+  }
+  .footer__social-links a,
+  a.footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--footer-tap);
+    padding: 0 0.6rem;
+  }
+  .footer__quick-links li:last-child {
+    flex-basis: 100%;
+    text-align: center;
+  }
+  a.footer__link {
+    opacity: 0.45;
+  }
+  .footer__quick-links li:last-child .footer__link {
+    display: inline-block;
+    line-height: 24px;
+    opacity: 0.45;
+  }
+}
+.founder {
+  padding-bottom: clamp(6rem, 16vh, 11rem);
+}
+.founder,
+[data-rhythm] .founder {
+  padding-top: calc(var(--section-pad, clamp(6rem, 16vh, 11rem)) + 40svh);
+}
+@media screen and (min-width: 900px) {
+  .founder,
+  [data-rhythm] .founder {
+    padding-top: 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  .founder,
+  [data-rhythm] .founder {
+    padding-top: 0;
+  }
+}
+.founder__stage {
+  --p: 0;
+  position: relative;
+  margin: 0 calc(-1 * var(--frame-inset-end));
+  margin-right: calc(
+    -1 * max(0px, calc(var(--frame-inset-end) - var(--scrollbar-gutter, 0px)))
+  );
+  height: 220vh;
+  height: 220svh;
+  --reveal-from: 1;
+  --reveal-to: 0.05;
+  --name-drift: 24vh;
+  --name-lift: 10vh;
+}
+.founder__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+}
+.founder__portrait {
+  --open: clamp(0, calc(var(--p) * var(--open-rate, 1.4)), 1);
+  position: relative;
+  z-index: 0;
+  margin: 0;
+  height: min(78vh, 46rem);
+  aspect-ratio: 5 / 7;
+  overflow: hidden;
+  background: #030303;
+  clip-path: inset(calc((1 - var(--open)) * 34%) calc((1 - var(--open)) * 30%));
+  will-change: clip-path;
+}
+.founder__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1) contrast(1.08)
+    brightness(calc(0.35 + var(--open) * 0.65))
+    blur(calc((1 - var(--open)) * 6px));
+  transform: scale(calc(1.4 - var(--open) * 0.4))
+    translateY(calc((0.5 - var(--p)) * 4%));
+  will-change: transform, filter;
+}
+.founder__name {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  max-width: none;
+  padding: 0 var(--frame-inset-end);
+  padding-bottom: calc((100svh - min(78vh, 46rem)) / 2);
+  font-size: clamp(3.5rem, 13vw, 16rem);
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  color: #fafafa;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  translate: 0 calc((1 - var(--p)) * var(--name-drift) - var(--name-lift));
+}
+.founder__name .founder__first,
+.founder__name .founder__last {
+  display: block;
+  color: inherit;
+  white-space: nowrap;
+}
+.founder__first {
+  align-self: flex-start;
+  transform: translate3d(calc(var(--p) * -6vw + 6vw), 0, 0);
+}
+.founder__last {
+  align-self: flex-end;
+  padding-right: 0.06em;
+  transform: translate3d(calc(var(--p) * 6vw - 6vw), 0, 0);
+}
+.founder__first,
+.founder__last {
+  clip-path: inset(-0.15em -0.2em -0.28em -0.2em);
+}
+.founder__first {
+  --start: 0.02;
+}
+.founder__last {
+  --start: 0.1;
+}
+.founder__char {
+  --t: clamp(0, (var(--np, 1) - var(--start) - var(--i) * 0.024) / 0.22, 1);
+  --e: calc(var(--t) * (2 - var(--t)));
+  display: inline-block;
+  transform: translate3d(0, calc((1 - var(--e)) * 1.15em), 0);
+  will-change: transform;
+}
+html.reduce-motion .founder__char {
+  transform: none;
+}
+.founder__canvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.founder__stage.is-gl .founder__portrait {
+  background: none;
+  clip-path: none;
+}
+.founder__stage.is-gl .founder__portrait img {
+  opacity: 0;
+}
+.founder__stage.is-gl-page .founder__name {
+  color: transparent;
+  mix-blend-mode: normal;
+}
+.chrome-text {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  font-weight: 600;
+  font-size: min(30vw, 46vh);
+  line-height: 1;
+  touch-action: pan-y;
+}
+.chrome-text.is-gl {
+  color: transparent;
+}
+.chrome-text__canvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.chrome-text ~ .hero__content {
+  position: relative;
+  z-index: 1;
+}
+.founder__story {
+  position: relative;
+  margin-top: clamp(4rem, 12vh, 8rem);
+}
+.founder__story-pin {
+  position: relative;
+}
+.founder__aside {
+  position: absolute;
+  top: calc(clamp(1.75rem, 3.6vw, 4rem) * 0.56 - 0.5rem);
+  left: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.founder__statement {
+  max-width: 23em;
+  margin: 0;
+  font-size: var(--type-heading);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-indent: 22%;
+}
+.founder__statement em {
+  font-style: normal;
+}
+.founder__statement em:before,
+.founder__statement em:after {
+  color: var(--muted);
+  font-weight: 300;
+}
+.founder__statement em:before {
+  content: "[ ";
+}
+.founder__statement em:after {
+  content: " ]";
+}
+.scroll-word {
+  --lit: 1;
+  opacity: calc(0.16 + var(--lit) * 0.84);
+}
+html.reduce-motion .scroll-word {
+  opacity: 1;
+}
+@media screen and (max-width: 899px) {
+  .founder__stage {
+    --open-rate: 1;
+    --reveal-from: 1.05;
+    --reveal-to: 0.45;
+    height: auto;
+  }
+  .founder__pin {
+    position: relative;
+    height: auto;
+    padding: 2.5rem var(--frame-inset-end);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .founder__name {
+    position: relative;
+    grid-area: 1 / 1;
+    align-self: end;
+    width: 100%;
+    padding: 0;
+    font-size: clamp(3.5rem, 21vw, 9rem);
+  }
+  .founder__first,
+  .founder__last {
+    transform: none;
+  }
+  .founder__portrait {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    max-height: 70svh;
+    margin-top: 0;
+  }
+  .founder__statement {
+    text-indent: 0;
+  }
+  .founder__aside {
+    position: static;
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+}
+.studio-overview .studio-media img[src*="manuscript"] {
+  object-position: 85% 40%;
+}
+.studio-media__visual {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  background: transparent;
+  border-radius: inherit;
+  touch-action: pan-y;
+}
+@media screen and (max-width: 767px) {
+  .studio-media__visual {
+    aspect-ratio: 4 / 3;
+  }
+}
